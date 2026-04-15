@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salohiddin Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .header {
+            position: fixed;
+            width: 100%;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 28px;
+            background: linear-gradient(90deg, #7f5af0, #2cb67d);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        nav a {
+            margin-left: 20px;
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: #7f5af0;
+        }
+
+        .hero p {
+            margin-top: 15px;
+            color: #aaa;
+            max-width: 600px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #7f5af0, #2cb67d);
+            color: white;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .progress {
+            background: #222;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .bar {
+            height: 8px;
+            border-radius: 10px;
+            background: #2cb67d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background: #111;
+            padding: 15px;
+            margin: 8% auto;
+            width: 90%;
+            max-width: 350px;
+            border-radius: 15px;
+        }
+
+        .close {
+            float: right;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+
+        #display {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #222;
+            color: white;
+            text-align: right;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .buttons button {
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        .buttons button:hover {
+            background: #555;
+        }
+
+        input {
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+
+        .todo-box {
+            margin-top: 15px;
+        }
+
+        .todo-box input {
+            width: 70%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #222;
+            color: white;
+        }
+
+        .todo-box button {
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            margin-left: 5px;
+            background: linear-gradient(90deg, #7f5af0, #2cb67d);
+            color: white;
+            cursor: pointer;
+        }
+
+        #list {
+            margin-top: 15px;
+            list-style: none;
+        }
+
+        #list li {
+            background: #1a1a1a;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        #list li:hover {
+            background: #222;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: #777;
+        }
+
+        .delete-btn {
+            background: red;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #7f5af0, transparent 40%),
+                radial-gradient(circle at 70% 70%, #2cb67d, transparent 40%);
+            filter: blur(120px);
+            z-index: -1;
+            animation: moveBg 10s infinite alternate;
+        }
+
+        @keyframes moveBg {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(100px, 50px);
+            }
+        }
+
+        body {
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        #calc {
+            max-width: 300px;
+            margin: auto;
+        }
+
+        #calc .buttons button {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        #calc #display {
+            font-size: 16px;
+            padding: 8px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            /* OLDIN 10px edi */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">Salohiddin</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1 id="typing"></h1>
+        <p>
+            Men zamonaviy va chiroyli web saytlar yarataman.
+            Frontend dasturlashni o‘rganib, katta loyihalarda ishlashni maqsad qilganman.
+        </p>
+        <button class="btn" onclick="scrollToProjects()">Projects ko‘rish</button>
+    </div>
+
+    <section id="about">
+        <h2>Men haqimda</h2>
+        <p>
+            Salom! Mening ismim Salohiddin. Men frontend dasturchiman.
+            HTML, CSS va JavaScript orqali saytlar yarataman.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="grid">
+            <div class="card">HTML<div class="progress">
+                    <div class="bar" style="width:100%"></div>
+                </div>
+            </div>
+            <div class="card">CSS<div class="progress">
+                    <div class="bar" style="width:100%"></div>
+                </div>
+            </div>
+            <div class="card">JavaScript<div class="progress">
+                    <div class="bar" style="width:100%"></div>
+                </div>
+            </div>
+            <div class="card">React<div class="progress">
+                    <div class="bar" style="width:100%"></div>
+                </div>
+            </div>
+            <div class="card">Typescript<div class="progress">
+                    <div class="bar" style="width:100%"></div>
+                </div>
+            </div>
+            <div class="card">Next js<div class="progress">
+                    <div class="bar" style="width:90%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Todo App</h3>
+                <p>JavaScript orqali yozilgan todo app.</p>
+                <button class="btn" onclick="openModal('todo')">Ko‘rish</button>
+            </div>
+
+            <div class="card">
+                <h3>Calculator</h3>
+                <p>Oddiy hisoblash app.</p>
+                <button class="btn" onclick="openModal('calc')">Ko‘rish</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Aloqa</h2>
+        <p>Email: salohiddin@gmail.com</p>
+        <p>Telegram: @username</p>
+    </section>
+
+    <footer>
+        © 2026 Salohiddin | Frontend Developer
+    </footer>
+
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <div id="todo" style="display:none;">
+                <h2>Todo App</h2>
+
+                <div class="todo-box">
+                    <input id="taskInput" placeholder="Vazifa yoz...">
+                    <button onclick="addTask()">Qo‘shish</button>
+
+                    <ul id="list"></ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="calc" style="display:none;">
+            <h2>Calculator</h2>
+
+            <input type="text" id="display" disabled>
+
+            <div class="buttons">
+                <button onclick="press('7')">7</button>
+                <button onclick="press('8')">8</button>
+                <button onclick="press('9')">9</button>
+                <button onclick="press('/')">÷</button>
+
+                <button onclick="press('4')">4</button>
+                <button onclick="press('5')">5</button>
+                <button onclick="press('6')">6</button>
+                <button onclick="press('*')">×</button>
+
+                <button onclick="press('1')">1</button>
+                <button onclick="press('2')">2</button>
+                <button onclick="press('3')">3</button>
+                <button onclick="press('-')">−</button>
+
+                <button onclick="press('0')">0</button>
+                <button onclick="press('.')">.</button>
+                <button onclick="calculate()">=</button>
+                <button onclick="press('+')">+</button>
+
+                <button onclick="clearDisplay()" style="grid-column: span 4; background:red;">C</button>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <script>
+
+        const text = "Salohiddin - Frontend Developer";
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, 80);
+            }
+        }
+        type();
+
+        function scrollToProjects() {
+            document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+        }
+
+
+        function openModal(id) {
+            document.getElementById("modal").style.display = "block";
+            document.getElementById("todo").style.display = "none";
+            document.getElementById("calc").style.display = "none";
+            document.getElementById(id).style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+
+
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let li = document.createElement("li");
+            li.textContent = input.value;
+            document.getElementById("list").appendChild(li);
+            input.value = "";
+        }
+
+
+        let display = document.getElementById("display");
+
+        function press(val) { display.value += val; }
+
+        function calculate() {
+            try { display.value = eval(display.value); }
+            catch { display.value = "Error"; }
+        }
+
+        function addTask() {
+            let input = document.getElementById("taskInput");
+
+            if (input.value === "") return;
+
+            let li = document.createElement("li");
+
+            li.innerHTML = `
+    <span onclick="toggleDone(this)">${input.value}</span>
+    <button class="delete-btn" onclick="deleteTask(this)">X</button>
+    `;
+
+            document.getElementById("list").appendChild(li);
+
+            input.value = "";
+        }   
+
+        function deleteTask(btn) {
+            btn.parentElement.remove();
+        }
+
+        function toggleDone(el) {
+            el.classList.toggle("done");
+        }
+
+        function clearDisplay() { display.value = ""; }
+    </script>
+
+</body>
+
+</html>
